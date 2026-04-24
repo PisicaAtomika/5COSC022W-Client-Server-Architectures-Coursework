@@ -1,3 +1,75 @@
+# Smart Campus Sensor API
+
+## API Design Overview
+The Smart Campus Sensor API is a RESTful web service designed to manage campus infrastructure and environmental data. It is built using the **JAX-RS (Jersey)** framework and runs on the **Grizzly** HTTP server.
+
+### Key Components:
+- **Discovery**: A root endpoint provides metadata and links to major resource collections.
+- **Room Management**: Allows creation and decommissioning of campus rooms, with safety checks to prevent deleting rooms with active sensors.
+- **Sensor Management**: Handles registration and tracking of environmental sensors, ensuring they are linked to valid rooms.
+- **Historical Data**: Uses a Sub-Resource Locator pattern to manage a log of readings for each sensor. Posting a reading automatically updates the sensor's current value.
+- **Observability**: Implements a custom logging filter for all incoming requests and outgoing responses.
+- **Error Handling**: Uses specific exception mappers to return semantic JSON error bodies (403, 409, 422) and prevents stack trace leakage with a global catch-all mapper.
+
+---
+
+## Build and Launch Instructions
+
+### Prerequisites:
+- **Java Development Kit (JDK) 17** or later.
+- **Apache Maven**.
+
+### Steps:
+1. **Clone/Download** the repository.
+2. **Open a terminal** in the project root directory.
+3. **Build the project** using Maven:
+   ```bash
+   mvn clean install
+   ```
+4. **Run the server**:
+   ```bash
+   mvn exec:java -Dexec.mainClass="org.example.Main"
+   ```
+   *(Alternatively, run the `Main.java` class directly from your IDE.)*
+5. The API will be available at: `http://localhost:8080/api/v1/`
+
+---
+
+## Sample cURL Commands
+
+### 1. Discovery (Root)
+```bash
+curl -X GET http://localhost:8080/api/v1/
+```
+
+### 2. Create a Room
+```bash
+curl -X POST http://localhost:8080/api/v1/rooms \
+     -H "Content-Type: application/json" \
+     -d '{"id": "101", "name": "LivingRoom", "type": "SensorNode"}'
+```
+
+### 3. Register a Sensor
+```bash
+curl -X POST http://localhost:8080/api/v1/sensors \
+     -H "Content-Type: application/json" \
+     -d '{"id": "001", "type": "Thermometer", "roomId": "101" }'
+```
+
+### 4. Post a Sensor Reading
+```bash
+curl -X POST http://localhost:8080/api/v1/sensors/SNS-001/read \
+     -H "Content-Type: application/json" \
+     -d '{"value": 20.2, "timestamp": 1715600000000}'
+```
+
+### 5. Filter Sensors by Type
+```bash
+curl -X GET "http://localhost:8080/api/v1/sensors?type=CO2"
+```
+
+---
+
 **5COSC022W**
 
 **Client-Server Architectures coursework**
