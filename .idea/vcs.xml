@@ -2,5 +2,6 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/5COSC022W Client-Server Architectures-Coursework" vcs="Git" />
   </component>
 </project>
